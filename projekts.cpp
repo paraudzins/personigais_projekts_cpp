@@ -3,21 +3,49 @@
 #include <ctime>
 
 
-int input;
+class spele {
+    
+};
+
+class izejvielas {
+
 int aukla = 100;
 int esmas = 10;
 int nauda = 100;
 int palikusaisAttalums = 30;
 int zivjuSkaits = 0;
 
+};
 
-// nejaušie notikumi
+class nejausNotikums {
 
-string notikumaTips;
+std::string notikumaTips;
 
 void notikumsZaglis();
 void notikumsVetra();
 void zivsNoravas();
+
+};
+
+
+class zivis {
+
+std::string zivsNosaukums;
+int cena;
+// definēt cik reta ir zivs    
+int retums;
+    
+};
+
+class veikals{
+    int auklasCena;
+    int esmasCena;
+
+void nopirktAuklu();
+void nopirktEsmu();
+void pardotZivis();
+    
+};
 
 // random event piemēri.
 /* void asteroidi(){
@@ -86,15 +114,16 @@ else if (input == 2) {
 
 int main() {
 
-// cikla piemērs    
-    while (kuga_dzivibas > 0){
+
+// cikla piemers
+    
+ /*   while (kuga_dzivibas > 0){
         
     srand(time(0));
     int skaitlis = rand() % 30 + 1; 
     std::cout << skaitlis << "\n";
          
-}
+} */
 
     return 0;
 }
-
