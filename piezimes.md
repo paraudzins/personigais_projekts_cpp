@@ -1,1 +1,1 @@
-** Jāiesniedz līdz 6. janvārim **
+ **Jāiesniedz līdz 6. janvārim**
