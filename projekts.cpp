@@ -114,7 +114,8 @@ else if (input == 2) {
 
 int main() {
 
-
+//startGameLoop();
+    
 // cikla piemers
     
  /*   while (kuga_dzivibas > 0){
