@@ -85,7 +85,8 @@ else if (input == 2) {
 */
 
 int main() {
-      
+
+// cikla piemērs    
     while (kuga_dzivibas > 0){
         
     srand(time(0));
