@@ -4,7 +4,8 @@
 
 **Apraksts**
 
-Personīgais projekts: Spēle “Ceļojošais makšķernieks”
+- Personīgais projekts: Spēle “Ceļojošais makšķernieks”
+
 Spēles mērķis ir nokļūt mājās izmantojot autobusu, lai nokļūtu mājās palikušajam attālumam ir
 jāsasniedz 0.
 Spēlētājam pieejamie resursi ir aukla, ēsma un nauda, kurus viņš var izmantot, zvejošanā, lai
