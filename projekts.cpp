@@ -63,11 +63,36 @@ private:
         {"Zutis", 25}
 };
 
+bool irZaudets() const {
+    
+}
 
+void zvejot() {
+
+}
+
+public:
+    void startGameLoop(){
+        int izvele = 0;
+        std::cout << "Merkis: aizbraukt majas! Katra brauciena biletes maksa "
+        << biletesCena << " EUR.\n";
+
+        while (resursi.palikusaisAttalums > 0 && !irZaudets()) {
+            std::cout << "\n--- Attalums: " << resursi.palikusaisAttalums
+            << " | Nauda: " << resursi.nauda
+            << " | Aukla: " << resursi.aukla
+            << " | Esma: " << resursi.esma
+            << " | Zivis " << resursi.loms.size() << " ---\n";
+
+            std::cout "1 - Zvejot, 2 - Braucam talak (-5 attalums, -" << biltesCena
+            << " EUR), 3 - Veikals, 4 - Beigt speli\n> ";
+            
+        }
+    }
 
 int main() {
-
-
-    
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
+    Spele spele;
+    spele.startGameLoop();
     return 0;
 }
