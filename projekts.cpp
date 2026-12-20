@@ -1,19 +1,20 @@
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
+#include <string>
+#include <vector>
+#include <algorithm>
 
-
-class spele {
-    
-};
+struct Zivs {
+    std::string nosaukums;
+    int cena;
 
 class izejvielas {
-
-int aukla = 100;
-int esmas = 10;
-int nauda = 100;
-int palikusaisAttalums = 30;
-int zivjuSkaits = 0;
+    int aukla = 30;
+    int esmas = 3;
+    int nauda = 30;
+    int palikusaisAttalums = 50;
+    std::vector<Zivs> loms;
 
 };
 
