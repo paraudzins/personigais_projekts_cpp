@@ -25,17 +25,25 @@ public:
 
 //Zaglis apzog spēlētāju un nozog naudu.
     void notikumsZaglis(Izejvielas& resursi) {
-    
+        int zaudetaNauda = (std::rand() % 5 + 1) * 5; // sareizināšu ar 5, lai ik pa 5 vienībām.
+        if (zaudetaNauda > resursi.nauda)
+        zaudetaNauda = resursi.nauda;
+        resursi.nauda -= zaudetaNauda;
+        std::cout << "Zaglis panema " << zaudetaNauda << " EUR!\n";
     }
 
 //Uznāk brāzmains vējš un sapin auklu.
     void notikumsVetra(Izejvielas& resursi) {
-
+        int zaudetaAukla = std::rand() % 20 + 5; //Vai arī vajag pa 5 vienībām?
+        resursi.aukla = std::max(0, resursi.aukla - zaudetaAukla);
+        std::cout << "Vetra saplosija " << zaudetaAukla << " auklas!\n";
     }
 
 //Zivs bija pārāk liela vai neveiksmīga cīņa ar to, norauj ēsmu.
     void zivsNoravas(Izejvielas& resursi) {
-
+        int zaudetaEsma = std::rand() % 2 + 1; //Jāpadomā vai 1 vai 2 gab ēsmas.
+        resursi.esmas = std::max(0, resursi.esma - zaudetaEsma);
+        std::cout << "Liela zivs noravas un aiznesa " << zaudetaEsma << " esmu!\n";
     }
 };
 
