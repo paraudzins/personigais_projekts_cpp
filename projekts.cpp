@@ -5,10 +5,12 @@
 #include <vector>
 #include <algorithm>
 
+//Datu tips Zivs, lai var izveidot vairāku zivju veidus.
 struct Zivs {
     std::string nosaukums;
     int cena;
 
+//Visas pieejamās izejvielas spēlētājam, attālums līdz mājām un zivis kā loms.
 class izejvielas {
     int aukla = 30;
     int esmas = 3;
@@ -17,39 +19,54 @@ class izejvielas {
     std::vector<Zivs> loms;
 };
 
+//Šiem ir jāsamazina resursi.
 class NejausNotikums {
 public:
+
+//Zaglis apzog spēlētāju un nozog naudu.
     void notikumsZaglis(Izejvielas& resursi) {
     
     }
 
+//Uznāk brāzmains vējš un sapin auklu.
     void notikumsVetra(Izejvielas& resursi) {
 
     }
 
+//Zivs bija pārāk liela vai neveiksmīga cīņa ar to, norauj ēsmu.
     void zivsNoravas(Izejvielas& resursi) {
 
     }
 };
 
+//Iepirkšanās opcijas, pārdot zivis, nopirkt resursus, auklu, ēsmu. Šis tērē naudu.
 class Veikals {
 public:
     int auklasCena = 15;
     int esmasCena = 10;
 
+//Jāsamazina resurss nauda un jāpalielina resurss aukla. 
     void nopirktAuklu(Izejvielas& resursi){
 
     }
 
+//Jāsamazina resurss nauda un jāpalielina resurss ēsma.
     void nopirktEsmu(Izejvielas& resursi){
 
     }
 
+//Jāsamazina noķertās zivis un jāpalielina nauda.
     void pardotZivis(Izejvielas& resursi){
 
     }
     
 };
+
+/*
+Spēle iedod sākotnējos resursus, ļauj izmantot veikalu, izmanto nejaušos notikumus,
+nodefinē nemainīgu biļetes cenu, tā tērēsies ceļam mājās. Biļetei jātērē resurss nauda.
+Jānodefinē loma katalogs ar vismaz 3 veida zivīm.
+*/
 
 class Spele {
 private:
@@ -63,13 +80,20 @@ private:
         {"Zutis", 25}
 };
 
+//Šis nosaka, kad būs zaudējums.
+
 bool irZaudets() const {
     
 }
 
+// Galvenā makšķerēšana, vajadzētu ķerties zivīm no kataloga.
 void zvejot() {
 
 }
+
+/*
+Šeit jāpalaižas pašai spēlei un jāatspoguļojas resursiem un izvēlnei. Vajadzētu arī spēles mērķi.
+*/
 
 public:
     void startGameLoop(){
@@ -89,6 +113,10 @@ public:
             
         }
     }
+/*
+Metode spēle ir jāpalaižas un tā darbojas līdz izpildās loops.
+Lai notiktu nejaušie notikumi, katrā spēles ciklā tiek iejaukts nejaušs skaitlis ar srand.
+*/
 
 int main() {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
