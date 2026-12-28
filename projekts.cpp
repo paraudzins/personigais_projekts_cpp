@@ -90,7 +90,7 @@ private:
 
 /*
 Šis nosaka, kad būs zaudējums. Pārtrauc ciklu ar zaudējumu, ja esma ir 0,
-loms nav, nauda ir 0. Vai vajag lai arī iekļauj auklu?
+loms nav, nauda ir 0. Vai vajag, lai arī iekļauj auklu?
 */
 bool irZaudets() const {
    return resursi.esmas <= 0 && resursi.loms.empty() && resursi.nauda <= 0; 
@@ -102,6 +102,27 @@ void zvejot() {
         std::cout << "Nav esmas vai auklas!\n";
         return;
     }
+        resursi.esmas -= 1;
+        resursi.aukla -= 5;
+    if (resursi.aukla < 0) resursi.aukla = 0;
+    
+//Makšķerēšanas iznākums, noķertais loms un no random skaitļa vajadzētu veidoties notikumam.
+    int iznakums = sdt::rand() % 100;
+    if (iznakums < 65) {
+        const Zivs& z = katalogs[std::rand() % katalogs.size()];
+        resursi.loms.push_back(z);
+        std::cout << "Nozvejoji: " << z.nosaukums << " (" << z.cena << " EUR)!\n";
+
+//Vajadzētu izsaukt notikumu un izmainīt resursus. Izskatās kaut kas nepareizi, jāatgriežās! 
+    } else 
+      if (iznakums < 80) {
+          notikumi.zivsNoravas(resursi);
+    } else 
+      if (iznakums < 92) {
+          notikumi.notikumsVetra(resursi);
+    } else {
+          notikumi.notikumsZaglis(resursi);
+    }  
 }
 
 /*
