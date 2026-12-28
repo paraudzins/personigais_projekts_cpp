@@ -11,7 +11,7 @@ struct Zivs {
     int cena;
 
 //Visas pieejamās izejvielas spēlētājam, attālums līdz mājām un zivis kā loms.
-class izejvielas {
+class Izejvielas {
     int aukla = 30;
     int esmas = 3;
     int nauda = 30;
@@ -156,15 +156,35 @@ public:
             } else {
                 resursi.nauda -= biletesCena;
                 resursi.palikusaisAttalums = std::max(0, resursi.palikusaisAttalums - 5);
-                std::cout << Braucam talak... (-" << biletesCena << " EUR)\n";
+                std::cout << "Braucam talak... (-" << biletesCena << " EUR)\n";
                 }
             } else
                 if (izvele == 3) {
-                
-                }
-            
+                int v = 0; //Veikala izvēlne, jāpapildina resursi.
+                std::cout << "1 - Aukla (" << veikals.auklasCena << "),
+                2 - Esma (" << veikals.esmasCena << "),
+                3 - Pardot zivis \n> ";
+                std::cin >> v;
+                if (v == 1) veikals.nopirktAuklu(resursi);
+                else if (v == 2) veikals.nopirktEsmu(resursi);
+                else if (v == 3) veikals.pardotZivis(resursi);
+            } else
+                if (izvele == 4) { //Ceturtajai izvēlei jābeidz cikls un jāiziet no spēles.
+                break;
+                }   
+            }
+
+            if (resursi.palikusaisAttalums <= 0 {
+                std::cout << "Apsveicu! Tu uzvareji un esi ticis majas!\n";
+            } else
+                if (irZaudets()) { //Jāpadomā vai šeit vajag arī auklu!
+                std::cout << "Spele zaudeta! Tev vairs nav esmas, zivju un naudas.\n";
+            } else {
+                std::cout << "Spele beigusies!\n";
+            }
         }
-    }
+};
+
 /*
 Metode spēle ir jāpalaižas un tā darbojas līdz izpildās loops.
 Lai notiktu nejaušie notikumi, katrā spēles ciklā tiek iejaukts nejaušs skaitlis ar srand.
