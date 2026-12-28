@@ -144,6 +144,24 @@ public:
 
             std::cout "1 - Zvejot, 2 - Braucam talak (-5 attalums, -" << biltesCena
             << " EUR), 3 - Veikals, 4 - Beigt speli\n> ";
+            std::cin >> izvele; //Jāievada izvēle izmantojot ciparus
+
+            if (izvele == 1) {
+                zvejot();
+            } else //Nopirkt biļeti un samazināt attālumu par 5 vienībām.
+                if (izvele == 2) {
+                if (resursi.nauda < biletesCena) {
+                std::cout << "Nepietiek naudas biletei (" << biletesCena
+                << " EUR)! Pārdod zivis vai zvejo.\n";
+            } else {
+                resursi.nauda -= biletesCena;
+                resursi.palikusaisAttalums = std::max(0, resursi.palikusaisAttalums - 5);
+                std::cout << Braucam talak... (-" << biletesCena << " EUR)\n";
+                }
+            } else
+                if (izvele == 3) {
+                
+                }
             
         }
     }
