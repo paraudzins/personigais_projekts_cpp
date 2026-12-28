@@ -42,7 +42,7 @@ public:
 //Zivs bija pārāk liela vai neveiksmīga cīņa ar to, norauj ēsmu.
     void zivsNoravas(Izejvielas& resursi) {
         int zaudetaEsma = std::rand() % 2 + 1; //Jāpadomā vai 1 vai 2 gab ēsmas.
-        resursi.esmas = std::max(0, resursi.esma - zaudetaEsma);
+        resursi.esmas = std::max(0, resursi.esmas - zaudetaEsma);
         std::cout << "Liela zivs noravas un aiznesa " << zaudetaEsma << " esmu!\n";
     }
 };
@@ -88,15 +88,20 @@ private:
         {"Zutis", 25}
 };
 
-//Šis nosaka, kad būs zaudējums.
-
+/*
+Šis nosaka, kad būs zaudējums. Pārtrauc ciklu ar zaudējumu, ja esma ir 0,
+loms nav, nauda ir 0. Vai vajag lai arī iekļauj auklu?
+*/
 bool irZaudets() const {
-    
+   return resursi.esmas <= 0 && resursi.loms.empty() && resursi.nauda <= 0; 
 }
 
-// Galvenā makšķerēšana, vajadzētu ķerties zivīm no kataloga.
+// Galvenā makšķerēšana, vajadzētu ķerties zivīm no kataloga un izsaukt random notikumu.
 void zvejot() {
-
+    if (resursi.esmas <= 0 || resursi.aukla <= 0) {
+        std::cout << "Nav esmas vai auklas!\n";
+        return;
+    }
 }
 
 /*
