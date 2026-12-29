@@ -9,9 +9,11 @@
 struct Zivs {
     std::string nosaukums;
     int cena;
+};
 
 //Visas pieejamās izejvielas spēlētājam, attālums līdz mājām un zivis kā loms.
 class Izejvielas {
+public:
     int aukla = 30;
     int esmas = 3;
     int nauda = 30;
@@ -107,7 +109,7 @@ void zvejot() {
     if (resursi.aukla < 0) resursi.aukla = 0;
     
 //Makšķerēšanas iznākums, noķertais loms un no random skaitļa vajadzētu veidoties notikumam.
-    int iznakums = sdt::rand() % 100;
+    int iznakums = std::rand() % 100;
     if (iznakums < 65) {
         const Zivs& z = katalogs[std::rand() % katalogs.size()];
         resursi.loms.push_back(z);
@@ -139,11 +141,11 @@ public:
             std::cout << "\n--- Attalums: " << resursi.palikusaisAttalums
             << " | Nauda: " << resursi.nauda
             << " | Aukla: " << resursi.aukla
-            << " | Esma: " << resursi.esma
+            << " | Esma: " << resursi.esmas
             << " | Zivis " << resursi.loms.size() << " ---\n";
-
-            std::cout "1 - Zvejot, 2 - Braucam talak (-5 attalums, -" << biltesCena
-            << " EUR), 3 - Veikals, 4 - Beigt speli\n> ";
+            
+            std::cout << "1 - Zvejot, 2 - Braucam talak (-5 attalums, -" 
+            << biletesCena << " EUR), 3 - Veikals, 4 - Beigt speli\n> ";
             std::cin >> izvele; //Jāievada izvēle izmantojot ciparus
 
             if (izvele == 1) {
@@ -161,9 +163,9 @@ public:
             } else
                 if (izvele == 3) {
                 int v = 0; //Veikala izvēlne, jāpapildina resursi.
-                std::cout << "1 - Aukla (" << veikals.auklasCena << "),
-                2 - Esma (" << veikals.esmasCena << "),
-                3 - Pardot zivis \n> ";
+                std::cout << "1 - Aukla (" << veikals.auklasCena << 
+                "), 2 - Esma (" << veikals.esmasCena << 
+                "), 3 - Pardot zivis\n> ";
                 std::cin >> v;
                 if (v == 1) veikals.nopirktAuklu(resursi);
                 else if (v == 2) veikals.nopirktEsmu(resursi);
@@ -174,7 +176,7 @@ public:
                 }   
             }
 
-            if (resursi.palikusaisAttalums <= 0 {
+            if (resursi.palikusaisAttalums <= 0) {
                 std::cout << "Apsveicu! Tu uzvareji un esi ticis majas!\n";
             } else
                 if (irZaudets()) { //Jāpadomā vai šeit vajag arī auklu!
@@ -182,7 +184,7 @@ public:
             } else {
                 std::cout << "Spele beigusies!\n";
             }
-        }
+    }
 };
 
 /*
