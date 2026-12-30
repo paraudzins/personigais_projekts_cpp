@@ -77,11 +77,20 @@ public:
         }
     }
 
-//Jāsamazina noķertās zivis un jāpalielina nauda.
+//Jāsamazina noķertās zivis un jāpalielina nauda. Nodzēst lomu, kad zivis ir pārdotas.
     void pardotZivis(Izejvielas& resursi){
-
-    }
-    
+        if (resursi.loms.empty()) {
+            std::cout << "Tev nav ko pardot\n";
+            return;
+        }
+        int kopsumma = 0;
+        for (const auto& z : resursi.loms) {
+            kopsumma += z.cena;
+        }
+        resursi.nauda += kopsumma;
+        resursi.loms.clear();
+        std::cout << "Pardotas visas zivis par " << kopsumma << " EUR!\n";
+    }   
 };
 
 /*
