@@ -56,8 +56,14 @@ public:
     int esmasCena = 10;
 
 //Jāsamazina resurss nauda un jāpalielina resurss aukla. 
-    void nopirktAuklu(Izejvielas& resursi){
-
+    void nopirktAuklu(Izejvielas& resursi) {
+        if (resursi.nauda >= auklasCena) {
+            resursi.nauda -= auklasCena;
+            resursi.aukla += 25;
+            std::cout << "Nopirkta aukla (+25 .\n";
+        } else {
+            std::cout << "Nepietiek naudas!\n";
+        }
     }
 
 //Jāsamazina resurss nauda un jāpalielina resurss ēsma.
