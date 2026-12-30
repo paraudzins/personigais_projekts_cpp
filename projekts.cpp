@@ -68,7 +68,13 @@ public:
 
 //Jāsamazina resurss nauda un jāpalielina resurss ēsma.
     void nopirktEsmu(Izejvielas& resursi){
-
+        if (resursi.nauda >= auklasCena) {
+            resursi.nauda -= auklasCena;
+            resursi.esmas += 3;
+            std::cout << "Nopirkta esma (+3).\n";
+        } else {
+            std::cout << "Nepietiek naudas!\n";
+        }
     }
 
 //Jāsamazina noķertās zivis un jāpalielina nauda.
