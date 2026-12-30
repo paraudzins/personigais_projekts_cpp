@@ -1,6 +1,6 @@
  **Jāiesniedz līdz 6. janvārim**
 
-- Progress line: 70%
+- Progress line: 90%
 
 **Apraksts**
 
